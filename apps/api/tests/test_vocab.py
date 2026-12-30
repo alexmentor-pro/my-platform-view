@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from sqlalchemy import select, update
 
 from app.core import db as dbmod
-from app.models import StudentWord, VocabSession, VocabWord, WordList
+from app.models import StudentWord, VocabSession, VocabWord
 from app.vocab import srs
 from app.vocab.exercises import gap_in_example
 from app.vocab.library import seed
@@ -350,27 +350,6 @@ async def test_rounds_are_private(master, teacher_a):
         await oc.put(f"/api/my/vocab/sessions/{v['id']}/answers", json={"item_id": "i1", "value": {}})
     ).status_code == 404
     assert (await teacher_a.post("/api/my/vocab/sessions", json={"kind": "quick"})).status_code == 403
-
-
-async def test_seeded_lists_link_to_course_units(master):
-    db = await db_session()
-    c = (
-        await master.post("/api/courses", json={"title": "Outcomes Intermediate extra", "exam_code": "ielts"})
-    ).json()
-    for i in range(8):
-        await master.post(f"/api/courses/{c['id']}/units", json={"title": f"Units {2 * i + 1}–{2 * i + 2}"})
-    await seed(db, ("outcomes-int.json",))
-    lists = (
-        (await db.execute(select(WordList).where(WordList.source_key.like("outcomes-int-%")))).scalars().all()
-    )
-    assert len(lists) == 16 and all(x.course_id == c["id"] and x.unit_id for x in lists)
-    by_key = {x.source_key: x for x in lists}
-    assert (
-        by_key["outcomes-int-01"].unit_id
-        == by_key["outcomes-int-02"].unit_id
-        != by_key["outcomes-int-03"].unit_id
-    )
-    await db.close()
 
 
 # ── where words come from ────────────────────────────────────────────────

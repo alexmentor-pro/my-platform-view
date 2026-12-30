@@ -1,0 +1,85 @@
+{
+ "source": "demo",
+ "exam": "ege",
+ "level": "B1",
+ "course": "Демо-курс",
+ "lists": [
+  {
+   "key": "demo-travel",
+   "title": "Демо · Travel",
+   "book_unit": 1,
+   "unit_position": 1,
+   "words": [
+    {
+     "term": "journey",
+     "pos": "noun",
+     "ipa": "ˈdʒɜːni",
+     "translation": "поездка, путешествие",
+     "definition": "the act of going from one place to another",
+     "example": "The journey to the mountains took five hours.",
+     "collocations": [
+      "go on a journey",
+      "a long journey"
+     ]
+    },
+    {
+     "term": "delay",
+     "pos": "noun",
+     "ipa": "dɪˈleɪ",
+     "translation": "задержка",
+     "definition": "a situation when something happens later than planned",
+     "example": "There was a two-hour delay because of the snow.",
+     "collocations": [
+      "a short delay",
+      "without delay"
+     ]
+    },
+    {
+     "term": "luggage",
+     "pos": "noun",
+     "ipa": "ˈlʌɡɪdʒ",
+     "translation": "багаж",
+     "definition": "the bags that you take with you when you travel",
+     "example": "Her luggage was too heavy to carry.",
+     "collocations": [
+      "hand luggage",
+      "pack your luggage"
+     ]
+    },
+    {
+     "term": "explore",
+     "pos": "verb",
+     "ipa": "ɪkˈsplɔː",
+     "translation": "исследовать",
+     "definition": "to go around a place to learn about it",
+     "example": "We explored the old town on foot.",
+     "collocations": [
+      "explore a city"
+     ]
+    },
+    {
+     "term": "crowded",
+     "pos": "adjective",
+     "ipa": "ˈkraʊdɪd",
+     "translation": "переполненный людьми",
+     "definition": "full of people",
+     "example": "The station was crowded in the evening.",
+     "collocations": [
+      "a crowded street"
+     ]
+    },
+    {
+     "term": "get lost",
+     "pos": "phrase",
+     "ipa": "ɡet lɒst",
+     "translation": "заблудиться",
+     "definition": "to not know where you are",
+     "example": "It is easy to get lost in such a big park.",
+     "collocations": [
+      "get lost in a city"
+     ]
+    }
+   ]
+  }
+ ]
+}

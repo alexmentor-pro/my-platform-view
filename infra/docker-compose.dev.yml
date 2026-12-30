@@ -49,7 +49,7 @@ services:
       TELEGRAM_LOGIN_IELTS_KEY: ${TELEGRAM_LOGIN_IELTS_KEY:-}
     # dev: reload on code changes
     command: >
-      sh -c "alembic upgrade head && python -m app.cli seed-dev &&
+      sh -c "alembic upgrade head && python -m app.cli seed-demo &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     volumes:
       - ../apps/api/app:/app/app

@@ -70,13 +70,13 @@ async def _seed_vocab() -> None:
 async def _seed_dev() -> None:
     """Local development only: master + two teachers + a few students.
 
-    Password comes from DEV_SEED_PASSWORD (apps/api/.env, not in git).
+    Password: DEV_SEED_PASSWORD from the environment, else change-me-local-only.
     """
     import os
 
     from app.models import StudentProfile, StudentTeacherHistory
 
-    pw = os.environ.get("DEV_SEED_PASSWORD") or get_settings_password()
+    pw = os.environ.get("DEV_SEED_PASSWORD") or "change-me-local-only"
     await _seed_exams()
     async for db in get_db():
         if (await db.execute(select(User).where(User.email == "master@example.com"))).scalar_one_or_none():
@@ -191,11 +191,6 @@ async def _login_link(email: str, minutes: int) -> str:
     raise RuntimeError("no database session")
 
 
-def get_settings_password() -> str:
-    print("Set DEV_SEED_PASSWORD in apps/api/.env first.", file=sys.stderr)
-    raise SystemExit(1)
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="app.cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -205,6 +200,7 @@ def main(argv=None) -> int:
     sub.add_parser("seed-exams")
     sub.add_parser("seed-vocab")
     sub.add_parser("seed-dev")
+    sub.add_parser("seed-demo")
     mat = sub.add_parser("import-materials")
     mat.add_argument("folder", type=Path)
     mat.add_argument("--manifest", type=Path, help="defaults to FOLDER/materials.json")
@@ -243,6 +239,16 @@ def main(argv=None) -> int:
             print("seed-dev is disabled in prod.", file=sys.stderr)
             return 1
         asyncio.run(_seed_dev())
+    elif args.cmd == "seed-demo":
+        from app.core.config import get_settings
+        from app.demo import seed_demo
+
+        if get_settings().is_prod:
+            print("seed-demo is disabled in prod.", file=sys.stderr)
+            return 1
+        asyncio.run(_seed_dev())
+        asyncio.run(seed_demo())
+        asyncio.run(_seed_vocab())
     elif args.cmd == "protect-media":
         names = asyncio.run(_protect_media([] if args.list else args.names, args.remove))
         print("\n".join(names) if names else "(no protected files)")

@@ -23,7 +23,7 @@ from app.models import Course, Role, Unit, User, WordList, WordListItem
 from app.vocab.service import find_or_create_word
 
 DATA = Path(__file__).parent / "data"
-FILES = ("ege-topics.json", "ege-verbs.json", "outcomes-int.json", "outcomes-upper.json")
+FILES = ("demo.json",)  # the real lists are not in this copy
 
 
 def load(name: str) -> dict:
