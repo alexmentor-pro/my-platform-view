@@ -246,9 +246,13 @@ def main(argv=None) -> int:
         if get_settings().is_prod:
             print("seed-demo is disabled in prod.", file=sys.stderr)
             return 1
-        asyncio.run(_seed_dev())
-        asyncio.run(seed_demo())
-        asyncio.run(_seed_vocab())
+
+        async def fill():  # one event loop: PostgreSQL connections belong to the loop that opened them
+            await _seed_dev()
+            await seed_demo()
+            await _seed_vocab()
+
+        asyncio.run(fill())
     elif args.cmd == "protect-media":
         names = asyncio.run(_protect_media([] if args.list else args.names, args.remove))
         print("\n".join(names) if names else "(no protected files)")

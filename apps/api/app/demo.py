@@ -25,7 +25,7 @@ from app.models import (
 )
 
 TITLE = "Демо-курс"
-TEXT = """## A weekend without a phone
+TEXT = """A weekend without a phone
 
 Last month Emma left her phone at home and went to a small village for two days. At first she felt \
 nervous: she could not check the map or take photos. She got lost twice and had to ask people for help.

@@ -158,12 +158,12 @@ async def test_known_word_and_teacher_actions(master, teacher_a, teacher_b):
 
 async def test_word_lists_library_and_group(master, teacher_a, teacher_b):
     db = await db_session()
-    assert await seed(db, ("ege-verbs.json",)) == 1
-    assert await seed(db, ("ege-verbs.json",)) == 0  # only once
+    assert await seed(db, ("demo.json",)) == 1
+    assert await seed(db, ("demo.json",)) == 0  # only once
     lib = next(
-        x for x in (await teacher_a.get("/api/vocab/lists")).json() if x["title"].startswith("ЕГЭ · Common")
+        x for x in (await teacher_a.get("/api/vocab/lists")).json() if x["title"].startswith("Демо")
     )
-    assert lib["in_library"] and lib["count"] > 150
+    assert lib["in_library"] and lib["count"] == 6
     detail = (await teacher_b.get(f"/api/vocab/lists/{lib['id']}")).json()
     # the library comes ready: translations and examples are in the data files, no AI at start
     assert all(w["state"] == "ready" and w["translation"] and w["example"] for w in detail["words"])
