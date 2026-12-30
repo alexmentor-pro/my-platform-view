@@ -1,0 +1,47 @@
+# Секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Учебные материалы: docx не храним в git (объём, сторонние тексты).
+# Описание набора — samples/README.md — в git попадает.
+samples/**/*.docx
+samples/**/*.mp3
+samples/**/*.m4a
+~$*.docx
+
+# Старый черновик задачи
+New Text Document.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Результаты импорта (содержат материалы курсов)
+import_out/
+
+# Локальная разработка
+*.db
+apps/api/.env
+*.egg-info/
+*.tsbuildinfo
+
+# Загруженные и импортированные файлы
+apps/api/media/
+
+# Разборы прогона регрессионного набора ЕГЭ
+regression_out/

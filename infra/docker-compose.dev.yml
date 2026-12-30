@@ -1,0 +1,78 @@
+# Local development: everything in Docker.
+#   docker compose -f infra/docker-compose.dev.yml up --build
+# Web: http://localhost:5173   API docs: http://localhost:8000/api/docs
+name: platform-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: platform
+      POSTGRES_PASSWORD: platform
+      POSTGRES_DB: platform
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U platform"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  api:
+    build: ../apps/api
+    # Local secrets (ANTHROPIC_API_KEY, OPENAI_API_KEY) live in apps/api/.env (git-ignored).
+    # Values under `environment` below win over this file, so DATABASE_URL etc. stay Docker's.
+    env_file:
+      - path: ../apps/api/.env
+        required: false
+    environment:
+      ENV: dev
+      DATABASE_URL: postgresql+asyncpg://platform:platform@postgres:5432/platform
+      REDIS_URL: redis://redis:6379/0
+      LIVE_BUS: redis
+      DEV_SEED_PASSWORD: ${DEV_SEED_PASSWORD:-change-me-local-only}
+      # Windows/macOS bind mounts do not deliver file events: poll instead.
+      WATCHFILES_FORCE_POLLING: "true"
+      MEDIA_DIR: /app/media
+      # AI keys (stages 7–8) come from apps/api/.env above.
+      # Missing → demo mode: canned results, no external calls.
+      # bot-bridge test pushes (stage 11): infra/bot-bridge/bridge.py with the same value
+      BOTSYNC_SECRET: ${BOTSYNC_SECRET:-dev-botsync-secret}
+      # «Войти через Telegram» (docs/telegram-login.md). The real widget needs the public domain;
+      # locally the API can still be tried with a test key and a hand-signed payload.
+      TELEGRAM_LOGIN_EGE_BOT: ${TELEGRAM_LOGIN_EGE_BOT:-}
+      TELEGRAM_LOGIN_EGE_KEY: ${TELEGRAM_LOGIN_EGE_KEY:-}
+      TELEGRAM_LOGIN_IELTS_BOT: ${TELEGRAM_LOGIN_IELTS_BOT:-}
+      TELEGRAM_LOGIN_IELTS_KEY: ${TELEGRAM_LOGIN_IELTS_KEY:-}
+    # dev: reload on code changes
+    command: >
+      sh -c "alembic upgrade head && python -m app.cli seed-dev &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ../apps/api/app:/app/app
+      - ../apps/api/migrations:/app/migrations
+      - ../apps/api/media:/app/media
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  web:
+    image: node:24-alpine
+    working_dir: /web
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      API_URL: http://api:8000
+      VITE_POLL: "1"
+    volumes:
+      - ../apps/web:/web
+      - web_node_modules:/web/node_modules
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  web_node_modules:

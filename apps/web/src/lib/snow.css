@@ -1,0 +1,28 @@
+/* Falling snow (lib/snow.tsx). The canvas lies behind the page: above the background colour,
+   under every card, text and button, so it never covers anything and never takes a click. */
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* the same height with and without the phone browser's address bar */
+  pointer-events: none;
+}
+/* The student cabinet has its own opaque background: while it snows, the same colour is drawn
+   one layer below the canvas. */
+.snowing .student {
+  background: none;
+}
+.snowing .student::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 -20vh;
+  z-index: -2;
+  background: var(--hub-canvas);
+  pointer-events: none;
+}
+@media print {
+  .snow { display: none; }
+}

@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.db
+.env
+tests
+media
+import_out
+*.egg-info
+.pytest_cache
+.ruff_cache

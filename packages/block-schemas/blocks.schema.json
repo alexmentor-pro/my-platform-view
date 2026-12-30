@@ -1,0 +1,699 @@
+{
+ "text": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "default": "",
+     "title": "Text",
+     "type": "string"
+    },
+    "teacher_only": {
+     "default": false,
+     "title": "Teacher Only",
+     "type": "boolean"
+    },
+    "script": {
+     "default": false,
+     "title": "Script",
+     "type": "boolean"
+    }
+   },
+   "title": "TextContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "$defs": {
+    "Highlight": {
+     "additionalProperties": false,
+     "properties": {
+      "quote": {
+       "default": "",
+       "title": "Quote",
+       "type": "string"
+      },
+      "note": {
+       "minLength": 1,
+       "title": "Note",
+       "type": "string"
+      }
+     },
+     "required": [
+      "note"
+     ],
+     "title": "Highlight",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "description": "Highlights with explanations of the answers. Like every key, students get them only\nwhen results are shown (after submission or when the teacher reveals the answers).",
+   "properties": {
+    "highlights": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Highlight"
+     },
+     "title": "Highlights",
+     "type": "array"
+    }
+   },
+   "title": "TextKey",
+   "type": "object"
+  }
+ },
+ "table": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "rows": {
+     "items": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "minItems": 1,
+     "title": "Rows",
+     "type": "array"
+    },
+    "header": {
+     "default": false,
+     "title": "Header",
+     "type": "boolean"
+    },
+    "caption": {
+     "default": "",
+     "title": "Caption",
+     "type": "string"
+    }
+   },
+   "required": [
+    "rows"
+   ],
+   "title": "TableContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ },
+ "image": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "caption": {
+     "default": "",
+     "title": "Caption",
+     "type": "string"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "ImageContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ },
+ "audio": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "caption": {
+     "default": "",
+     "title": "Caption",
+     "type": "string"
+    },
+    "max_plays": {
+     "anyOf": [
+      {
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Max Plays"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "AudioContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ },
+ "video": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "caption": {
+     "default": "",
+     "title": "Caption",
+     "type": "string"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "VideoContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ },
+ "gap_fill": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "mode": {
+     "default": "input",
+     "enum": [
+      "input",
+      "select"
+     ],
+     "title": "Mode",
+     "type": "string"
+    },
+    "bank": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Bank",
+     "type": "array"
+    },
+    "bases": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "default": {},
+     "title": "Bases",
+     "type": "object"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "title": "GapFillContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {
+    "gaps": {
+     "additionalProperties": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "title": "Gaps",
+     "type": "object"
+    }
+   },
+   "required": [
+    "gaps"
+   ],
+   "title": "GapFillKey",
+   "type": "object"
+  }
+ },
+ "choice": {
+  "content": {
+   "$defs": {
+    "ChoiceItem": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "prompt": {
+       "default": "",
+       "title": "Prompt",
+       "type": "string"
+      },
+      "options": {
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "title": "Options",
+       "type": "array"
+      }
+     },
+     "required": [
+      "id",
+      "options"
+     ],
+     "title": "ChoiceItem",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "variant": {
+     "default": "mc",
+     "enum": [
+      "mc",
+      "tfng",
+      "yng"
+     ],
+     "title": "Variant",
+     "type": "string"
+    },
+    "multiple": {
+     "default": false,
+     "title": "Multiple",
+     "type": "boolean"
+    },
+    "items": {
+     "items": {
+      "$ref": "#/$defs/ChoiceItem"
+     },
+     "minItems": 1,
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "ChoiceContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "additionalProperties": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "title": "Items",
+     "type": "object"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "ChoiceKey",
+   "type": "object"
+  }
+ },
+ "matching": {
+  "content": {
+   "$defs": {
+    "MatchSide": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "text": {
+       "title": "Text",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "text"
+     ],
+     "title": "MatchSide",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "left": {
+     "items": {
+      "$ref": "#/$defs/MatchSide"
+     },
+     "minItems": 1,
+     "title": "Left",
+     "type": "array"
+    },
+    "right": {
+     "items": {
+      "$ref": "#/$defs/MatchSide"
+     },
+     "minItems": 1,
+     "title": "Right",
+     "type": "array"
+    },
+    "reuse": {
+     "default": false,
+     "title": "Reuse",
+     "type": "boolean"
+    },
+    "shuffle": {
+     "default": true,
+     "title": "Shuffle",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "left",
+    "right"
+   ],
+   "title": "MatchingContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {
+    "pairs": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Pairs",
+     "type": "object"
+    }
+   },
+   "required": [
+    "pairs"
+   ],
+   "title": "MatchingKey",
+   "type": "object"
+  }
+ },
+ "short_answer": {
+  "content": {
+   "$defs": {
+    "ShortItem": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "prompt": {
+       "title": "Prompt",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "prompt"
+     ],
+     "title": "ShortItem",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "items": {
+     "items": {
+      "$ref": "#/$defs/ShortItem"
+     },
+     "minItems": 1,
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "ShortAnswerContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "additionalProperties": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "title": "Items",
+     "type": "object"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "ShortAnswerKey",
+   "type": "object"
+  }
+ },
+ "writing": {
+  "content": {
+   "additionalProperties": false,
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "prompt": {
+     "title": "Prompt",
+     "type": "string"
+    },
+    "min_words": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Min Words"
+    },
+    "max_words": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Max Words"
+    },
+    "exam_task": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Exam Task"
+    },
+    "ai_feedback": {
+     "default": true,
+     "title": "Ai Feedback",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "prompt"
+   ],
+   "title": "WritingContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {
+    "sample": {
+     "default": "",
+     "title": "Sample",
+     "type": "string"
+    }
+   },
+   "title": "WritingKey",
+   "type": "object"
+  }
+ },
+ "speaking": {
+  "content": {
+   "additionalProperties": false,
+   "description": "Spoken answer recorded in the browser (stage 8.4).",
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "prompt": {
+     "title": "Prompt",
+     "type": "string"
+    },
+    "max_seconds": {
+     "default": 120,
+     "title": "Max Seconds",
+     "type": "integer"
+    },
+    "exam_task": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Exam Task"
+    },
+    "ai_feedback": {
+     "default": true,
+     "title": "Ai Feedback",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "prompt"
+   ],
+   "title": "SpeakingContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ },
+ "cards": {
+  "content": {
+   "$defs": {
+    "Card": {
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "front": {
+       "minLength": 1,
+       "title": "Front",
+       "type": "string"
+      },
+      "back": {
+       "default": "",
+       "title": "Back",
+       "type": "string"
+      },
+      "example": {
+       "default": "",
+       "title": "Example",
+       "type": "string"
+      },
+      "image": {
+       "default": "",
+       "title": "Image",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "front"
+     ],
+     "title": "Card",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "description": "Word cards (README 3.8): the student flips them and marks «знаю» / «ещё учу».\nPractice only — no points; the teacher sees the marks in the live lesson.",
+   "properties": {
+    "instruction": {
+     "default": "",
+     "title": "Instruction",
+     "type": "string"
+    },
+    "cards": {
+     "items": {
+      "$ref": "#/$defs/Card"
+     },
+     "minItems": 1,
+     "title": "Cards",
+     "type": "array"
+    },
+    "shuffle": {
+     "default": true,
+     "title": "Shuffle",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "cards"
+   ],
+   "title": "CardsContent",
+   "type": "object"
+  },
+  "answer_key": {
+   "additionalProperties": false,
+   "properties": {},
+   "title": "EmptyKey",
+   "type": "object"
+  }
+ }
+}
